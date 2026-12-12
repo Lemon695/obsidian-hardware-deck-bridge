@@ -1,108 +1,194 @@
-# Obsidian Sample Plugin
+# Hardware Deck Bridge
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+English | [中文](./README.zh-cn.md)
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+**Hardware Deck Bridge** connects desktop Obsidian vaults to physical macro decks (such as **MiraBox StreamDock**, **Elgato Stream Deck**, **Loupedeck**, or local desktop controllers) with **strict focused-window routing** and **per-vault command allowlists**.
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
+> **Desktop only (`isDesktopOnly: true`)** · **100% local / offline** · **Zero note-file read/write exposure** · **Multi-vault safe** · **Auto English / 中文 UI**
 
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and outputs a Notice on click.
-- Registers a global interval which logs 'setInterval' to the console.
+---
 
-## First time developing plugins?
+## Features
 
-Quick starting guide for new plugin devs:
+- **Least-privilege per-vault allowlist**: Only commands you explicitly add in **Settings → Hardware Deck Bridge** can be triggered. Each vault stores its own `data.json`, exposing only the core or community plugin commands you choose—never your notes or files.
+- **Multi-vault zero conflict**: Every open vault connects as a client to the same local desktop bridge endpoint—no port collisions even with many vaults open simultaneously.
+- **Strict focused-window two-phase lock (`probe → offer → commit`)**: When a physical key is pressed, only the single actively focused window makes an offer; any blur, hide, or visibility change immediately invalidates pending offers so presses never fire in a background vault.
+- **Fuzzy command picker & custom intent aliases**: Search every registered core and community plugin command, assign short stable intent aliases with live duplicate/format validation, copy aliases in one click, or test-run commands directly from settings.
+- **Per-vault JSON import / export & reset**: Copy an allowlist between vaults or restore the two safe default commands anytime.
+- **Private local IPC**: Verifies that the local Unix domain socket belongs exclusively to your OS user (`0700` directory, `0600` socket, no symlinks) on macOS/Linux, or uses a Windows named pipe (`\\.\pipe\...`).
+- **Bilingual UI**: Automatically follows your Obsidian language setting (English / 简体中文).
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `src/main.ts` to `main.js`.
-- Make changes to `src/main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+---
 
-## Releasing new releases
+## Why Hardware Deck Bridge?
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
+Existing automation approaches have sharp pain points when driving Obsidian from a physical macro pad:
 
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
+- **Hotkeys** break under CJK IMEs, custom keymaps, or community plugins that have no default shortcut.
+- **Local REST API servers** open full vault CRUD + HTTPS certificates and cause **port collisions** when multiple vaults are open simultaneously.
+- **URI schemes (`obsidian://`)** bounce through the OS URL handler and require hardcoding a vault name instead of targeting whichever window you are actively focused on.
 
-## Adding your plugin to the community plugin list
+Hardware Deck Bridge solves all three while keeping attack surface and setup friction to a minimum.
 
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
+---
 
-## How to use
+## Installation
 
-- Clone this repo.
-- Make sure your NodeJS is at least v18 (`node --version`).
-- `npm i` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
+### From Obsidian Community Plugins (recommended)
 
-## Manually installing the plugin
+1. Open **Settings → Community plugins**.
+2. Turn off **Restricted mode** if needed, then select **Browse**.
+3. Search for **Hardware Deck Bridge**.
+4. Select **Install**, then **Enable**.
 
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
+### Manual installation
 
-## Improve code quality with eslint
+1. Download `main.js`, `manifest.json`, and `styles.css` from the latest [GitHub Release](https://github.com/Lemon695/obsidian-hardware-deck-bridge/releases).
+2. Create the folder `<your-vault>/.obsidian/plugins/hardware-deck-bridge/` and copy all three files into it.
+3. Reload Obsidian and enable **Hardware Deck Bridge** in **Settings → Community plugins**.
 
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code.
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
+---
 
-## Document your code with TSDoc
+## Usage
 
-- The sample code documents its classes, functions and settings with [TSDoc](https://tsdoc.org/) comments (`/** ... */`).
-- Your editor shows these comments when you hover over a name or pick it from autocomplete, the same way it shows the documentation in `obsidian.d.ts`.
-- You can document your own code the same way if you like. It is optional, and most helpful where a name alone does not explain what something does.
+### Quick start
 
-## Funding URL
+1. Open **Settings → Hardware Deck Bridge**.
+2. Select **Add command** to search any registered core or community plugin command in the current vault.
+3. *(Optional)* Customize the **Intent alias** (for example `obsidian.quick-switcher` or a short stable name for your deck profile) and select the copy icon to paste it into your desktop deck software.
+4. Repeat per vault—or select **Import / export** to copy an allowlist JSON between vaults.
 
-You can include funding URLs where people who use your plugin can financially support it.
+By default, every newly configured vault exposes only two safe core commands:
 
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
+| Intent alias | Command ID |
+| :--- | :--- |
+| `obsidian.quick-switcher` | `switcher:open` |
+| `obsidian.command-palette` | `command-palette:open` |
 
-```json
-{
-	"fundingUrl": "https://buymeacoffee.com"
-}
+### Commands
+
+Access these commands from the Command Palette (`Ctrl/Cmd + P`):
+
+| Command | Description |
+| :--- | :--- |
+| `Hardware Deck Bridge: Reconnect desktop bridge` | Immediately reconnects to the configured local IPC endpoint. |
+| `Hardware Deck Bridge: Show bridge connection status` | Displays the current connection state and active endpoint path. |
+
+### Configuration
+
+- **Connection**:
+  - **Enable bridge**: Toggle the local bridge connection on or off, or select **Reconnect** to retry immediately. The live status pill, active endpoint, and last triggered intent update in place.
+  - **Show status bar indicator**: Show or hide the bottom status bar indicator (clicking it opens plugin settings).
+  - **Endpoint mode**: Use the default private OS path or choose **Custom local endpoint** to specify your own private socket / named pipe.
+- **Command allowlist (this vault)**:
+  - Filter entries by alias, command ID, or display name.
+  - Select **Add command**, **Import / export**, or **Reset defaults**.
+  - On each row: edit the intent alias inline, copy the alias, test-run the command, or remove it from the allowlist.
+
+---
+
+## Desktop Bridge Endpoints & Wire Protocol (v1)
+
+Hardware Deck Bridge connects to a local IPC server run by your desktop deck software (such as MiraBox Bridge Hub or any custom Stream Deck / local bridge).
+
+### Default endpoints
+
+- **macOS**: `~/Library/Application Support/MiraBoxBridge/Obsidian/r/bridge.sock`
+- **Linux**: `$XDG_RUNTIME_DIR/.mirabox-bridge/obsidian/bridge.sock` (fallback `~/.mirabox-bridge/obsidian/bridge.sock`)
+- **Windows**: `\\.\pipe\mirabox-obsidian-bridge`
+
+You can also switch **Endpoint mode** to **Custom local endpoint** in settings.
+
+### Wire v1 (NDJSON, max 1024 bytes per line)
+
+1. **Handshake**
+   - Plugin → Bridge: `{"type":"hello","version":1}`
+   - Bridge → Plugin: `{"type":"ready","version":1}`
+2. **Two-phase focused dispatch**
+   - Bridge → All connected vaults: `{"type":"probe","requestId":"<uuid-v4>","intent":"<alias>","deadlineMs":<epoch-ms>}`
+   - Each vault → Bridge:
+     - Focused & allowlisted: `{"type":"offer","requestId":"<uuid-v4>","status":"eligible","ticket":"<uuid-v4>"}`
+     - Background window: `{"type":"offer","requestId":"<uuid-v4>","status":"not_focused"}`
+     - Focused but not allowlisted / missing: `{"type":"offer","requestId":"<uuid-v4>","status":"command_unavailable"}`
+   - Bridge (only if **exactly one** window is focused and `eligible`) → Selected vault:
+     - `{"type":"commit","requestId":"<uuid-v4>","ticket":"<uuid-v4>"}`
+   - Selected vault → Bridge:
+     - `{"type":"result","requestId":"<uuid-v4>","ticket":"<uuid-v4>","status":"accepted"|"target_changed"|"command_unavailable"|"unconfirmed"}`
+
+### Quick test without hardware (minimal Node.js bridge)
+
+Reviewers or developers without a physical deck can verify the protocol locally in seconds:
+
+```js
+// Run with: node demo-bridge.mjs (macOS/Linux; creates a private 0700/0600 socket)
+import { createServer } from 'node:net';
+import { chmod, mkdir, rm } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { dirname, join } from 'node:path';
+import { homedir } from 'node:os';
+
+const sock = join(homedir(), 'Library/Application Support/MiraBoxBridge/Obsidian/r/bridge.sock');
+await mkdir(dirname(sock), { recursive: true, mode: 0o700 });
+await chmod(dirname(sock), 0o700);
+await rm(sock, { force: true });
+
+createServer((s) => {
+  s.on('data', (buf) => {
+    for (const line of buf.toString().trim().split('\n')) {
+      const msg = JSON.parse(line);
+      if (msg.type === 'hello') {
+        s.write(JSON.stringify({ type: 'ready', version: 1 }) + '\n');
+        setTimeout(() => s.write(JSON.stringify({
+          type: 'probe', requestId: randomUUID(), intent: 'obsidian.command-palette', deadlineMs: Date.now() + 2500,
+        }) + '\n'), 1500);
+      } else if (msg.type === 'offer' && msg.status === 'eligible') {
+        s.write(JSON.stringify({ type: 'commit', requestId: msg.requestId, ticket: msg.ticket }) + '\n');
+      } else if (msg.type === 'result') {
+        console.log('Dispatch result:', msg.status);
+      }
+    }
+  });
+}).listen(sock, async () => { await chmod(sock, 0o600); console.log('Listening:', sock); });
 ```
 
-If you have multiple URLs, you can also do:
+---
 
-```json
-{
-	"fundingUrl": {
-		"Buy Me a Coffee": "https://buymeacoffee.com",
-		"GitHub Sponsor": "https://github.com/sponsors",
-		"Patreon": "https://www.patreon.com/"
-	}
-}
+## Privacy & Security
+
+- **100% offline**: Zero internet requests, zero telemetry, zero remote code loading.
+- **No vault data access**: The plugin never reads, writes, indexes, or transmits note contents or filenames.
+- **Strict OS permissions**: Refuses to connect to world/group-accessible sockets or symlinked directories on macOS/Linux.
+- **Clean lifecycle**: All listeners, timers, status bar items, and sockets are torn down automatically on plugin unload.
+
+---
+
+## FAQ
+
+**Q: Can I open multiple Obsidian vaults at the same time?**  
+A: Yes. Each vault connects as a local IPC client to the same desktop bridge with zero port conflict, and only the currently focused window responds as `eligible`.
+
+**Q: Why does the status show "Waiting for desktop bridge"?**  
+A: Your desktop bridge software is not currently listening on the configured socket or named pipe. Start your desktop bridge (or run the demo Node.js bridge above); the plugin reconnects automatically.
+
+**Q: Why is a custom Unix socket path rejected on macOS/Linux?**  
+A: For security, the parent directory must be `0700` (not a symlink) and the socket file must be `0600` owned by your current OS user.
+
+---
+
+## Support
+
+If you run into issues or have feature requests, please report them on the [GitHub Issues](https://github.com/Lemon695/obsidian-hardware-deck-bridge/issues) page.
+
+## Development
+
+```bash
+npm install
+npm run lint        # ESLint + eslint-plugin-obsidianmd
+npm run lint:compat # Strict Obsidian compatibility check
+npm run build       # TypeScript strict check + esbuild production bundle (main.js)
+npm test            # Unit & local Unix socket integration tests
 ```
 
-## API Documentation
+## License
 
-See https://docs.obsidian.md
-
-## Contributing to this sample plugin
-
-Only collaborators can open pull requests in this repository. To propose a change:
-
-1. Fork the repository and commit the change on a branch in your fork.
-2. [Open an issue](https://github.com/obsidianmd/obsidian-sample-plugin/issues/new) that explains the change and why it is needed, and links your branch or commit.
-3. A maintainer reviews the proposal and, if it is accepted, lands the change.
-
-If you created your plugin from this template, remove this section from your README.
+MIT

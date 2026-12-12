@@ -1,8 +1,92 @@
-/*
+.hdb-hidden {
+	display: none;
+}
 
-This CSS file will be included with your plugin, and
-available in the app when your plugin is enabled.
+.hdb-status-bar {
+	cursor: pointer;
+	font-variant-numeric: tabular-nums;
+}
 
-If your plugin does not need CSS, delete this file.
+.hdb-status-bar[data-state="connected"] {
+	color: var(--text-success);
+}
 
-*/
+.hdb-status-bar[data-state="error"] {
+	color: var(--text-error);
+}
+
+.hdb-status-bar[data-state="waiting"],
+.hdb-status-bar[data-state="disabled"] {
+	color: var(--text-muted);
+}
+
+.hdb-status-pill {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-smaller);
+	font-weight: var(--font-semibold);
+	background-color: var(--background-modifier-hover);
+	color: var(--text-normal);
+}
+
+.hdb-status-connected {
+	color: var(--text-success);
+}
+
+.hdb-status-error {
+	color: var(--text-error);
+}
+
+.hdb-status-waiting,
+.hdb-status-disabled {
+	color: var(--text-muted);
+}
+
+.hdb-endpoint-meta {
+	margin-top: 4px;
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+	word-break: break-all;
+}
+
+.hdb-code {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+}
+
+.hdb-missing-badge {
+	display: inline-block;
+	margin-left: 8px;
+	padding: 1px 6px;
+	border-radius: var(--radius-s);
+	font-size: var(--font-ui-smaller);
+	color: var(--text-warning);
+	background-color: var(--background-modifier-hover);
+}
+
+.hdb-alias-input {
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	min-width: 190px;
+}
+
+.hdb-alias-invalid {
+	border-color: var(--text-error) !important;
+	box-shadow: 0 0 0 1px var(--text-error);
+}
+
+.hdb-empty-state {
+	padding: 12px 0;
+	color: var(--text-muted);
+	font-size: var(--font-ui-small);
+}
+
+.hdb-json-textarea {
+	width: 100%;
+	font-family: var(--font-monospace);
+	font-size: var(--font-ui-smaller);
+	margin-bottom: 12px;
+	resize: vertical;
+}
