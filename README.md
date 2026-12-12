@@ -1,108 +1,102 @@
-# Obsidian Sample Plugin
+# Hardware Deck Bridge
 
-This is a sample plugin for Obsidian (https://obsidian.md).
+English | [中文](./README.zh-cn.md)
 
-This project uses TypeScript to provide type checking and documentation.
-The repo depends on the latest plugin API (obsidian.d.ts) in TypeScript Definition format, which contains TSDoc comments describing what it does.
+**Hardware Deck Bridge** connects desktop Obsidian vaults to physical macro decks (such as **MiraBox StreamDock**, **Elgato Stream Deck**, **Loupedeck**, and other local desktop controllers) with **strict focused-window routing** and **per-vault command allowlists**.
 
-This sample plugin demonstrates some of the basic functionality the plugin API can do.
+> **Desktop only** · **100% local & offline** · **No note file access** · **Multi-vault safe** · **English / 中文 UI**
 
-- Adds a ribbon icon, which shows a Notice when clicked.
-- Adds a command "Open modal (simple)" which opens a Modal.
-- Adds a plugin setting tab to the settings page.
-- Registers a global click event and outputs a Notice on click.
-- Registers a global interval which logs 'setInterval' to the console.
+---
 
-## First time developing plugins?
+## Why Hardware Deck Bridge?
 
-Quick starting guide for new plugin devs:
+Driving Obsidian from a physical macro pad often runs into three practical problems:
 
-- Check if [someone already developed a plugin for what you want](https://obsidian.md/plugins)! There might be an existing plugin similar enough that you can partner up with.
-- Make a copy of this repo as a template with the "Use this template" button (login to GitHub if you don't see it).
-- Clone your repo to a local development folder. For convenience, you can place this folder in your `.obsidian/plugins/your-plugin-name` folder.
-- Install NodeJS, then run `npm i` in the command line under your repo folder.
-- Run `npm run dev` to compile your plugin from `src/main.ts` to `main.js`.
-- Make changes to `src/main.ts` (or create new `.ts` files). Those changes should be automatically compiled into `main.js`.
-- Reload Obsidian to load the new version of your plugin.
-- Enable plugin in settings window.
-- For updates to the Obsidian API run `npm update` in the command line under your repo folder.
+- **Hotkeys** break under CJK input methods, custom keymaps, or community plugins that have no default shortcut.
+- **Local REST API servers** expose broad vault file access and run into **port conflicts** when multiple vaults are open at the same time.
+- **URI schemes** jump through the operating system's URL handler and require hardcoding a vault name instead of always acting on the window you are currently focused on.
 
-## Releasing new releases
+Hardware Deck Bridge solves all three while keeping permissions minimal and daily multi-vault use effortless.
 
-- Update your `manifest.json` with your new version number, such as `1.0.1`, and the minimum Obsidian version required for your latest release.
-- Update your `versions.json` file with `"new-plugin-version": "minimum-obsidian-version"` so older versions of Obsidian can download an older version of your plugin that's compatible.
-- Create new GitHub release using your new version number as the "Tag version". Use the exact version number, don't include a prefix `v`. See here for an example: https://github.com/obsidianmd/obsidian-sample-plugin/releases
-- Upload the files `manifest.json`, `main.js`, `styles.css` as binary attachments. Note: The manifest.json file must be in two places, first the root path of your repository and also in the release.
-- Publish the release.
+---
 
-> You can simplify the version bump process by running `npm version patch`, `npm version minor` or `npm version major` after updating `minAppVersion` manually in `manifest.json`.
-> The command will bump version in `manifest.json` and `package.json`, and add the entry for the new version to `versions.json`
+## Features
 
-## Adding your plugin to the community plugin list
+- **Per-vault command allowlist**: Only commands you explicitly approve in **Settings → Hardware Deck Bridge** can be triggered. Each vault stores its own independent configuration, exposing only the core or community plugin commands you choose—never your notes or files.
+- **Multi-vault zero conflict**: Open as many vaults as you like at the same time. Every vault connects smoothly to your local desktop deck bridge without port collisions.
+- **Strict focused-window protection**: Physical button presses only trigger inside the single Obsidian window you are actively focused on. Switching focus or hiding a window immediately prevents commands from firing in a background vault.
+- **Fuzzy command picker & custom aliases**: Search across all registered core and community plugin commands in the current vault, assign short stable intent aliases with live validation, copy an alias in one click, or test-run commands directly from settings.
+- **One-click backup, migration & reset**: Export or import a vault's allowlist configuration to reuse across vaults, or reset back to the two safe default commands anytime.
+- **Live connection indicator**: View the current bridge status directly in the bottom status bar (click to jump straight to plugin settings) or inside the settings panel, where connection state and recent triggers update in real time.
+- **Bilingual interface**: Automatically follows your Obsidian language setting (English / 简体中文).
 
-- Check the [plugin guidelines](https://docs.obsidian.md/Plugins/Releasing/Plugin+guidelines).
-- Publish an initial version.
-- Make sure you have a `README.md` file in the root of your repo.
-- Make a pull request at https://github.com/obsidianmd/obsidian-releases to add your plugin.
+---
 
-## How to use
+## Installation
 
-- Clone this repo.
-- Make sure your NodeJS is at least v18 (`node --version`).
-- `npm i` to install dependencies.
-- `npm run dev` to start compilation in watch mode.
+### From Obsidian Community Plugins (recommended)
 
-## Manually installing the plugin
+1. Open **Settings → Community plugins**.
+2. Turn off **Restricted mode** if needed, then select **Browse**.
+3. Search for **Hardware Deck Bridge**.
+4. Select **Install**, then **Enable**.
 
-- Copy over `main.js`, `styles.css`, `manifest.json` to your vault `VaultFolder/.obsidian/plugins/your-plugin-id/`.
+### Manual installation
 
-## Improve code quality with eslint
+1. Download `main.js`, `manifest.json`, and `styles.css` from the latest [GitHub Release](https://github.com/Lemon695/obsidian-hardware-deck-bridge/releases).
+2. Copy all three files into `<your-vault>/.obsidian/plugins/hardware-deck-bridge/`.
+3. Reload Obsidian and enable **Hardware Deck Bridge** in **Settings → Community plugins**.
 
-- [ESLint](https://eslint.org/) is a tool that analyzes your code to quickly find problems. You can run ESLint against your plugin to find common bugs and ways to improve your code.
-- This project already has eslint preconfigured, you can invoke a check by running`npm run lint`
-- Together with a custom eslint [plugin](https://github.com/obsidianmd/eslint-plugin) for Obsidan specific code guidelines.
-- A GitHub action is preconfigured to automatically lint every commit on all branches.
+---
 
-## Document your code with TSDoc
+## Usage & Configuration
 
-- The sample code documents its classes, functions and settings with [TSDoc](https://tsdoc.org/) comments (`/** ... */`).
-- Your editor shows these comments when you hover over a name or pick it from autocomplete, the same way it shows the documentation in `obsidian.d.ts`.
-- You can document your own code the same way if you like. It is optional, and most helpful where a name alone does not explain what something does.
+### Quick start
 
-## Funding URL
+1. Open **Settings → Hardware Deck Bridge**.
+2. Select **Add command** to search and add any core or community plugin command available in the current vault.
+3. *(Optional)* Edit the **Intent alias** to a short, memorable name for your macro deck profile, then click the copy icon to paste it into your desktop deck software.
+4. Repeat per vault, or use **Import / export** to copy an allowlist between vaults.
 
-You can include funding URLs where people who use your plugin can financially support it.
+By default, every newly configured vault allows only two safe core commands:
 
-The simple way is to set the `fundingUrl` field to your link in your `manifest.json` file:
+| Intent alias | Command ID |
+| :--- | :--- |
+| `obsidian.quick-switcher` | `switcher:open` |
+| `obsidian.command-palette` | `command-palette:open` |
 
-```json
-{
-	"fundingUrl": "https://buymeacoffee.com"
-}
-```
+### Commands
 
-If you have multiple URLs, you can also do:
+Available from the Command Palette (`Ctrl/Cmd + P`):
 
-```json
-{
-	"fundingUrl": {
-		"Buy Me a Coffee": "https://buymeacoffee.com",
-		"GitHub Sponsor": "https://github.com/sponsors",
-		"Patreon": "https://www.patreon.com/"
-	}
-}
-```
+| Command | Description |
+| :--- | :--- |
+| `Hardware Deck Bridge: Reconnect desktop bridge` | Immediately reconnects to your local desktop deck bridge. |
+| `Hardware Deck Bridge: Show bridge connection status` | Shows the current connection state and active local endpoint. |
 
-## API Documentation
+### Settings overview
 
-See https://docs.obsidian.md
+- **Connection**:
+  - **Enable bridge**: Turn the local bridge connection on or off, or select **Reconnect** to retry immediately. Connection state, active endpoint, and last triggered command update live in place.
+  - **Show status bar indicator**: Show or hide the connection status indicator in the bottom status bar.
+  - **Endpoint mode**: Use the default private local endpoint for your operating system (macOS, Linux, or Windows), or switch to **Custom local endpoint** to specify your own local bridge path.
+- **Command allowlist (this vault)**:
+  - Filter commands in real time by alias, command ID, or display name.
+  - Use **Add command**, **Import / export**, or **Reset defaults** from the toolbar.
+  - On each command row: edit the intent alias inline, copy the alias, test-run the command immediately, or remove it from the allowlist.
 
-## Contributing to this sample plugin
+---
 
-Only collaborators can open pull requests in this repository. To propose a change:
+## Privacy & Security
 
-1. Fork the repository and commit the change on a branch in your fork.
-2. [Open an issue](https://github.com/obsidianmd/obsidian-sample-plugin/issues/new) that explains the change and why it is needed, and links your branch or commit.
-3. A maintainer reviews the proposal and, if it is accepted, lands the change.
+- **100% local & offline**: No internet requests, no analytics or telemetry, and no remote code loading.
+- **Zero vault file access**: Never reads, writes, indexes, or transmits note contents or filenames.
+- **Strict local permissions**: Connects only to a private local desktop bridge owned by your current user account on macOS, Linux, or Windows, and never auto-launches external programs.
+- **Clean unload**: All listeners, timers, status bar items, and connections are cleaned up automatically when the plugin is disabled or unloaded.
 
-If you created your plugin from this template, remove this section from your README.
+---
+
+## Support & License
+
+- **Feedback & issues**: Report bugs or feature requests on [GitHub Issues](https://github.com/Lemon695/obsidian-hardware-deck-bridge/issues).
+- **License**: MIT

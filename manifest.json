@@ -1,11 +1,10 @@
 {
-	"id": "sample-plugin",
-	"name": "Sample Plugin",
+	"id": "hardware-deck-bridge",
+	"name": "Hardware Deck Bridge",
 	"version": "1.0.0",
-	"minAppVersion": "1.0.0",
-	"description": "Demonstrates some of the capabilities of the Obsidian API.",
-	"author": "Obsidian",
-	"authorUrl": "https://obsidian.md",
-	"fundingUrl": "https://obsidian.md/pricing",
-	"isDesktopOnly": false
+	"minAppVersion": "1.12.7",
+	"description": "Trigger allowlisted vault commands from hardware macro decks (MiraBox StreamDock, Stream Deck) with strict focused-window routing.",
+	"author": "Lemon695",
+	"authorUrl": "https://github.com/Lemon695",
+	"isDesktopOnly": true
 }
